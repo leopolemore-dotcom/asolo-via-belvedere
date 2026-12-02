@@ -49,9 +49,11 @@ section { padding: 72px var(--gutter) 8px; max-width: 640px; margin: 0 auto; scr
 .eyebrow { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--green); margin: 0 auto 28px; }
 .cover h1 { font-size: clamp(52px, 15vw, 88px); line-height: .95; color: var(--green); }
 .cover h1 em { font-style: italic; font-weight: 400; }
-.lede { font-size: 17px; color: var(--muted); margin: 20px auto 0; max-width: 32ch; }
+.lede { font-size: 17px; color: var(--muted); margin: 20px auto 0; }
+.sketch { flex: 1; display: flex; align-items: center; margin: 24px auto 0; min-height: 150px; }
+.sketch img { width: 100%; height: auto; }
 
-.menu { margin-top: auto; padding-top: 48px; border-top: 1px solid var(--rule); }
+.menu { margin-top: auto; padding-top: 8px; border-top: 1px solid var(--rule); }
 .menu a {
   display: grid; grid-template-columns: 40px 1fr auto; align-items: baseline;
   gap: 8px; padding: 16px 0; border-bottom: 1px solid var(--rule); text-decoration: none;

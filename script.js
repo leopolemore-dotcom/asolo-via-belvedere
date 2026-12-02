@@ -53,7 +53,7 @@
   // Il video si scarica solo quando la sezione è vicina allo schermo
   new IntersectionObserver((entries, obs) => {
     if (entries.some((e) => e.isIntersecting)) { load(); obs.disconnect(); }
-  }, { rootMargin: '100px 0px' }).observe($('#percorso'));
+  }, { rootMargin: '0px 0px -25% 0px' }).observe($('#percorso'));
 
   const fmt = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
   film.addEventListener('timeupdate', () => {
