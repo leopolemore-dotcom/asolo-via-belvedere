@@ -1,0 +1,231 @@
+/* Asolo · Via Belvedere — foglio di stile
+   Palette: bianco, beige, verde scuro, antracite. */
+
+@font-face { font-family: "Garamond"; src: url(assets/fonts/eb-garamond-latin-500-normal.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Garamond"; src: url(assets/fonts/eb-garamond-latin-400-italic.woff2) format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Lato"; src: url(assets/fonts/lato-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Lato"; src: url(assets/fonts/lato-latin-700-normal.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+
+:root {
+  --white: #FFFFFF;
+  --beige: #EFE9DE;
+  --beige-2: #E4DCCD;
+  --green: #2F4A3A;
+  --green-2: #3E5E4B;
+  --ink: #2E2E2E;
+  --muted: #6B6862;
+  --rule: rgba(46, 46, 46, .14);
+  --serif: "Garamond", Georgia, serif;
+  --sans: "Lato", system-ui, -apple-system, sans-serif;
+  --gutter: 22px;
+  --dock-h: 64px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  background: var(--white);
+  color: var(--ink);
+  font: 16px/1.55 var(--sans);
+  padding-bottom: calc(var(--dock-h) + env(safe-area-inset-bottom));
+}
+img { max-width: 100%; height: auto; display: block; }
+svg { width: 20px; height: 20px; flex: none; }
+a { color: inherit; }
+b, strong { font-weight: 700; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 500; margin: 0; letter-spacing: -.01em; }
+section { padding: 72px var(--gutter) 8px; max-width: 640px; margin: 0 auto; scroll-margin-top: 8px; }
+
+/* ---------- Copertina ---------- */
+.cover {
+  background: var(--beige);
+  min-height: 100svh;
+  padding: calc(56px + env(safe-area-inset-top)) var(--gutter) calc(var(--dock-h) + 36px);
+  display: flex; flex-direction: column;
+}
+.cover > * { max-width: 640px; width: 100%; margin-left: auto; margin-right: auto; }
+.eyebrow { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--green); margin: 0 auto 28px; }
+.cover h1 { font-size: clamp(52px, 15vw, 88px); line-height: .95; color: var(--green); }
+.cover h1 em { font-style: italic; font-weight: 400; }
+.lede { font-size: 17px; color: var(--muted); margin: 20px auto 0; max-width: 32ch; }
+
+.menu { margin-top: auto; padding-top: 48px; border-top: 1px solid var(--rule); }
+.menu a {
+  display: grid; grid-template-columns: 40px 1fr auto; align-items: baseline;
+  gap: 8px; padding: 16px 0; border-bottom: 1px solid var(--rule); text-decoration: none;
+}
+.menu .n { font-family: var(--serif); color: var(--green); font-size: 15px; }
+.menu .t { font-family: var(--serif); font-size: 22px; line-height: 1.2; }
+.menu .d { font-size: 12px; color: var(--muted); letter-spacing: .04em; }
+.menu a:active .t { color: var(--green); }
+
+/* ---------- Intestazioni di sezione ---------- */
+.sec-head { margin-bottom: 28px; }
+.kicker { font-family: var(--serif); color: var(--green); font-size: 15px; margin: 0 0 6px; }
+.kicker::after { content: ""; display: inline-block; width: 28px; height: 1px; background: var(--green); vertical-align: middle; margin-left: 10px; }
+h2 { font-size: 36px; line-height: 1.05; color: var(--ink); }
+.note { color: var(--muted); margin: 10px 0 0; }
+
+/* ---------- Il percorso ---------- */
+.walk { max-width: 980px; }
+.walk-grid { display: grid; gap: 0; }
+.stage {
+  position: sticky; top: 0; z-index: 2;
+  margin: 0 calc(-1 * var(--gutter));
+  padding: env(safe-area-inset-top) var(--gutter) 14px;
+  background: linear-gradient(var(--white) 85%, rgba(255,255,255,0));
+}
+.screen {
+  position: relative; margin: 0 auto;
+  height: 46svh; aspect-ratio: 9 / 16; max-width: 100%;
+  border-radius: 18px; overflow: hidden; background: var(--green);
+}
+.screen video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.play {
+  position: absolute; inset: 0; margin: auto; width: 64px; height: 64px;
+  border-radius: 50%; border: 0; background: rgba(239, 233, 222, .92); color: var(--green);
+  display: grid; place-items: center; cursor: pointer;
+}
+.play svg { width: 26px; height: 26px; margin-left: 3px; }
+.screen.playing .play, .screen.novideo .play { opacity: 0; pointer-events: none; }
+.timeline { position: absolute; left: 12px; right: 12px; bottom: 12px; height: 2px; background: rgba(255,255,255,.3); border-radius: 2px; }
+.timeline i { display: block; height: 100%; width: 0; background: var(--beige); border-radius: 2px; }
+.clock { position: absolute; top: 10px; right: 12px; font-size: 11px; letter-spacing: .06em; color: var(--beige); background: rgba(46,46,46,.45); padding: 2px 7px; border-radius: 10px; }
+
+.steps { list-style: none; margin: 0; padding: 8px 0 0 22px; border-left: 1px solid var(--rule); counter-reset: s; }
+.step { position: relative; padding: 22px 0 26px 6px; min-height: 30svh; cursor: pointer; }
+.step::before {
+  counter-increment: s; content: counter(s);
+  position: absolute; left: -36px; top: 22px; width: 27px; height: 27px; border-radius: 50%;
+  display: grid; place-items: center; font: 500 14px var(--serif);
+  background: var(--white); border: 1px solid var(--rule); color: var(--muted);
+  transition: background .25s, color .25s, border-color .25s;
+}
+.step .t { font-size: 12px; letter-spacing: .08em; color: var(--muted); }
+.step h3 { font-size: 24px; margin: 2px 0 6px; color: var(--muted); transition: color .25s; }
+.step p { margin: 0; color: var(--muted); transition: color .25s; }
+.step.on::before { background: var(--green); border-color: var(--green); color: var(--beige); }
+.step.on h3, .step.on p { color: var(--ink); }
+.step.on .t { color: var(--green); }
+
+@media (min-width: 860px) {
+  .walk-grid { grid-template-columns: 340px 1fr; gap: 56px; align-items: start; }
+  .stage { top: 24px; margin: 0; padding: 0; background: none; }
+  .screen { height: auto; width: 100%; }
+  .step { min-height: 40vh; }
+}
+
+/* ---------- Arrivare in auto ---------- */
+.alert { display: flex; gap: 12px; padding: 16px; background: var(--beige); border-radius: 14px; margin-bottom: 18px; }
+.alert svg { color: var(--green); margin-top: 2px; }
+.alert p { margin: 0; }
+
+.code-card { padding: 22px; border: 1px solid var(--rule); border-radius: 18px; text-align: center; }
+.label { margin: 0 0 14px; font-size: 13px; color: var(--muted); letter-spacing: .03em; }
+.keys { display: flex; justify-content: center; gap: 8px; margin-bottom: 16px; }
+.keys span {
+  width: 48px; height: 56px; display: grid; place-items: center;
+  font: 500 30px var(--serif); color: var(--green);
+  background: var(--beige); border-radius: 10px;
+}
+.ghost {
+  display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px;
+  font: 700 14px var(--sans); color: var(--green); background: none;
+  border: 1px solid var(--green); border-radius: 999px; cursor: pointer;
+}
+.ghost svg { width: 16px; height: 16px; }
+
+.links { margin-top: 18px; border-top: 1px solid var(--rule); }
+.link-row { display: flex; align-items: center; gap: 14px; padding: 16px 2px; border-bottom: 1px solid var(--rule); text-decoration: none; }
+.link-row > svg:first-child { color: var(--green); }
+.link-row span { flex: 1; display: flex; flex-direction: column; }
+.link-row small { color: var(--muted); font-size: 13px; }
+.link-row .go { width: 18px; height: 18px; color: var(--muted); }
+
+/* ---------- La casa ---------- */
+.fold { border-top: 1px solid var(--rule); }
+.fold:last-of-type { border-bottom: 1px solid var(--rule); }
+.fold summary {
+  list-style: none; display: flex; align-items: center; gap: 14px;
+  padding: 18px 2px; cursor: pointer; font: 500 22px var(--serif);
+}
+.fold summary::-webkit-details-marker { display: none; }
+.fold summary > svg:first-child { color: var(--green); }
+.fold summary span { flex: 1; }
+.chev { color: var(--muted); transition: transform .2s; }
+.fold[open] .chev { transform: rotate(180deg); }
+.fold-body { padding: 0 2px 24px; }
+.fold-body p { margin: 0 0 14px; }
+.muted { color: var(--muted); }
+.num { margin: 0 0 18px; padding-left: 20px; }
+.num li { margin-bottom: 8px; padding-left: 4px; }
+.num li::marker { font-family: var(--serif); color: var(--green); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pair figure { margin: 0; }
+.pair img { border-radius: 12px; aspect-ratio: 3 / 4; object-fit: cover; width: 100%; }
+.pair figcaption { font-size: 13px; color: var(--muted); margin-top: 6px; }
+.zoom { display: block; position: relative; text-decoration: none; }
+.zoom img { border-radius: 12px; }
+.zoom span { position: absolute; right: 10px; bottom: 10px; font-size: 12px; color: var(--white); background: rgba(46,46,46,.6); padding: 3px 9px; border-radius: 10px; }
+
+/* ---------- Wi-Fi ---------- */
+.keycard {
+  background: var(--green); color: var(--beige);
+  border-radius: 22px; padding: 22px;
+  box-shadow: 0 18px 40px -22px rgba(47, 74, 58, .7);
+}
+.kc-top { display: flex; align-items: center; gap: 10px; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; opacity: .85; margin-bottom: 18px; }
+.keycard dl { margin: 0; }
+.keycard dl > div { display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto auto; padding: 12px 0; border-top: 1px solid rgba(239,233,222,.2); }
+.keycard dt { font-size: 12px; opacity: .7; letter-spacing: .05em; }
+.keycard dd { margin: 0; font: 500 26px var(--serif); grid-row: 2; }
+.keycard .mono { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 22px; letter-spacing: .06em; }
+.keycard dl button {
+  grid-row: 1 / 3; grid-column: 2; align-self: center;
+  width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(239,233,222,.35);
+  background: none; color: var(--beige); display: grid; place-items: center; cursor: pointer;
+}
+.keycard dl button svg { width: 18px; height: 18px; }
+.qr { display: flex; align-items: center; gap: 16px; margin-top: 16px; padding: 14px; background: var(--beige); color: var(--ink); border-radius: 14px; }
+.qr img { width: 104px; height: 104px; }
+.qr p { margin: 0; font-size: 14px; }
+
+/* ---------- Una giornata ad Asolo ---------- */
+.hours { list-style: none; margin: 0; padding: 0; }
+.hours li { display: grid; grid-template-columns: 112px 1fr; column-gap: 12px; padding: 16px 0; border-top: 1px solid var(--rule); }
+.hours li:last-child { border-bottom: 1px solid var(--rule); }
+.when { grid-row: span 3; margin: 0; display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); letter-spacing: .02em; }
+.when svg { width: 17px; height: 17px; color: var(--green); }
+.hours a {
+  grid-column: 2; display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  text-decoration: none; font: 500 20px/1.25 var(--serif); padding: 3px 0;
+}
+.hours a svg { width: 16px; height: 16px; color: var(--muted); }
+
+/* ---------- Piè di pagina ---------- */
+.foot { max-width: 640px; margin: 64px auto 0; padding: 28px var(--gutter); display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); border-top: 1px solid var(--rule); }
+.foot p { margin: 0; }
+
+/* ---------- Barra in basso ---------- */
+.dock {
+  position: fixed; left: 50%; transform: translateX(-50%);
+  bottom: calc(10px + env(safe-area-inset-bottom));
+  width: min(calc(100% - 20px), 460px); height: var(--dock-h);
+  display: grid; grid-template-columns: repeat(5, 1fr);
+  background: rgba(46, 46, 46, .92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border-radius: 20px; z-index: 10;
+}
+.dock a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; color: rgba(239,233,222,.6); font-size: 10.5px; letter-spacing: .03em; }
+.dock a.on { color: var(--beige); }
+.dock a.on svg { color: #A9C4B1; }
+
+/* ---------- Avviso "Copiato" ---------- */
+.toast {
+  position: fixed; left: 50%; bottom: calc(var(--dock-h) + 24px + env(safe-area-inset-bottom));
+  transform: translate(-50%, 12px); opacity: 0; pointer-events: none;
+  background: var(--green); color: var(--beige); font-size: 14px; padding: 8px 16px; border-radius: 999px;
+  transition: opacity .2s, transform .2s; z-index: 11;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }

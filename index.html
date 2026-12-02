@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#EFE9DE">
+<title>Asolo · Via Belvedere</title>
+<meta name="description" content="Guida per gli ospiti: arrivo, accesso e casa.">
+<link rel="preload" href="assets/fonts/eb-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/lato-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232F4A3A'/%3E%3Ctext x='16' y='22' font-family='Georgia' font-size='18' fill='%23EFE9DE' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+
+<!-- ============================================================
+     SEZIONE: Benvenuto (copertina e indice)
+     ============================================================ -->
+<header class="cover" id="top">
+  <p class="eyebrow">Asolo · Via Belvedere 232</p>
+  <h1>Benvenuti<br><em>a casa.</em></h1>
+  <p class="lede">Tutto quello che serve per arrivare, entrare e stare bene, in una pagina.</p>
+
+  <nav class="menu" aria-label="Indice">
+    <a href="#percorso"><span class="n">01</span><span class="t">Il percorso fino alla porta</span><span class="d">video</span></a>
+    <a href="#auto"><span class="n">02</span><span class="t">Arrivare in auto</span><span class="d">parcheggio</span></a>
+    <a href="#casa"><span class="n">03</span><span class="t">La casa</span><span class="d">luce, clima, acqua</span></a>
+    <a href="#wifi"><span class="n">04</span><span class="t">Wi-Fi</span><span class="d">QR</span></a>
+    <a href="#asolo"><span class="n">05</span><span class="t">Una giornata ad Asolo</span><span class="d">consigli</span></a>
+  </nav>
+</header>
+
+<main>
+
+<!-- ============================================================
+     SEZIONE: Il percorso (video + passaggi sincronizzati)
+     Ogni passaggio ha data-t = secondo del video da cui parte.
+     ============================================================ -->
+<section class="walk" id="percorso" aria-labelledby="h-percorso">
+  <div class="sec-head">
+    <p class="kicker">01</p>
+    <h2 id="h-percorso">Il percorso fino alla porta</h2>
+    <p class="note">Scorri i passaggi: il video ti segue.</p>
+  </div>
+
+  <div class="walk-grid">
+    <div class="stage">
+      <div class="screen">
+        <video id="film" playsinline muted preload="none" poster="assets/video/accesso-poster.jpg"
+               data-src="assets/video/accesso.mp4" aria-label="Video del percorso dalla strada alla porta"></video>
+        <button class="play" id="play" aria-label="Riproduci il video">
+          <svg><use href="assets/icons.svg#i-play"/></svg>
+        </button>
+        <div class="timeline" aria-hidden="true"><i id="bar"></i></div>
+        <span class="clock" id="clock">0:00</span>
+      </div>
+    </div>
+
+    <ol class="steps">
+      <li class="step" data-t="0">
+        <span class="t">0:00</span>
+        <h3>La via e il vicolo</h3>
+        <p>Dalla via dei negozi svolta nel vicolo a sinistra e scendi lungo l'acciottolato fino al portone in legno.</p>
+      </li>
+      <li class="step" data-t="20">
+        <span class="t">0:20</span>
+        <h3>Il portone</h3>
+        <p>Inserisci la chiave nella serratura sotto il pomolo, girala e apri.</p>
+      </li>
+      <li class="step" data-t="34">
+        <span class="t">0:34</span>
+        <h3>Ingresso e gradini</h3>
+        <p>Oltre il portone ci sono alcuni gradini. L'interruttore della luce è sul muro in pietra.</p>
+      </li>
+      <li class="step" data-t="44">
+        <span class="t">0:44</span>
+        <h3>Le scale sotto l'arco</h3>
+        <p>Prosegui per le scale sotto l'arco in mattoni.</p>
+      </li>
+      <li class="step" data-t="53">
+        <span class="t">0:53</span>
+        <h3>La porta a vetri</h3>
+        <p>Arrivi alla porta a vetri con lo zerbino "Welcome". L'interruttore è accanto alla porta.</p>
+      </li>
+      <li class="step" data-t="58">
+        <span class="t">0:58</span>
+        <h3>Scala interna e corridoio</h3>
+        <p>Sali la scala interna e percorri il corridoio fino alla porta in legno.</p>
+      </li>
+      <li class="step" data-t="66" data-end="82">
+        <span class="t">1:06</span>
+        <h3>La porta di casa</h3>
+        <p>Inserisci la chiave nel cilindro sotto il pomolo, girala e apri con il pomolo. Sei arrivato.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============================================================
+     SEZIONE: Arrivare in auto (parcheggio, codice, ZTL)
+     ============================================================ -->
+<section class="car" id="auto" aria-labelledby="h-auto">
+  <div class="sec-head">
+    <p class="kicker">02</p>
+    <h2 id="h-auto">Arrivare in auto</h2>
+  </div>
+
+  <div class="alert" role="note">
+    <svg><use href="assets/icons.svg#i-triangle-alert"/></svg>
+    <p><strong>ZTL su via Sottocastello.</strong> La strada che sale al parcheggio dalla pianura è a traffico limitato: arriva passando dal centro.</p>
+  </div>
+
+  <div class="code-card">
+    <p class="label">Codice del cancello del garage</p>
+    <div class="keys" aria-label="1 1 2 2 cancelletto">
+      <span>1</span><span>1</span><span>2</span><span>2</span><span>#</span>
+    </div>
+    <button class="ghost" data-copy="1122#"><svg><use href="assets/icons.svg#i-copy"/></svg><span>Copia</span></button>
+  </div>
+
+  <div class="links">
+    <a class="link-row" href="https://maps.app.goo.gl/cHfEc2HBnA7iprLU7" target="_blank" rel="noopener">
+      <svg><use href="assets/icons.svg#i-car-front"/></svg>
+      <span><b>Parcheggio</b><small>Apri in Maps</small></span>
+      <svg class="go"><use href="assets/icons.svg#i-arrow-up-right"/></svg>
+    </a>
+    <a class="link-row" href="https://maps.app.goo.gl/z4DVaT1f6McQfxR38" target="_blank" rel="noopener">
+      <svg><use href="assets/icons.svg#i-map-pin"/></svg>
+      <span><b>Via Belvedere 232, Asolo</b><small>Apri in Maps</small></span>
+      <svg class="go"><use href="assets/icons.svg#i-arrow-up-right"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- ============================================================
+     SEZIONE: La casa (blocchi apribili)
+     ============================================================ -->
+<section class="home" id="casa" aria-labelledby="h-casa">
+  <div class="sec-head">
+    <p class="kicker">03</p>
+    <h2 id="h-casa">La casa</h2>
+  </div>
+
+  <!-- Luce -->
+  <details class="fold" open>
+    <summary><svg><use href="assets/icons.svg#i-lightbulb"/></svg><span>Luce in cucina</span><svg class="chev"><use href="assets/icons.svg#i-chevron-down"/></svg></summary>
+    <div class="fold-body">
+      <p>La luce sotto i pensili si accende e si spegne <b>sfiorando la fascia LED</b> nascosta sotto le credenze.</p>
+      <div class="pair">
+        <figure><img src="assets/img/03a_led_cucina_spento.jpg" alt="Mano che sfiora la fascia LED sotto il pensile" loading="lazy" width="900" height="1200"><figcaption>Sfiora qui</figcaption></figure>
+        <figure><img src="assets/img/03b_led_cucina_acceso.jpg" alt="Fascia LED accesa sotto il pensile" loading="lazy" width="900" height="1200"><figcaption>Accesa</figcaption></figure>
+      </div>
+    </div>
+  </details>
+
+  <!-- Climatizzatore -->
+  <details class="fold">
+    <summary><svg><use href="assets/icons.svg#i-air-vent"/></svg><span>Climatizzatore</span><svg class="chev"><use href="assets/icons.svg#i-chevron-down"/></svg></summary>
+    <div class="fold-body">
+      <p class="muted">Daikin Stylish, caldo e freddo, con il telecomando bianco.</p>
+      <ol class="num">
+        <li><b>On/Off</b> — tasto rotondo in alto al centro.</li>
+        <li><b>Mode</b> — sotto lo sportello: caldo, freddo, deumidificazione, ventilazione o automatico.</li>
+        <li><b>Temp</b> — in alto a destra: su per aumentare, giù per diminuire.</li>
+        <li><b>Fan</b> — in alto a sinistra, regola la ventola. <b>Powerful</b> dà la massima potenza per un tempo limitato.</li>
+      </ol>
+      <div class="pair">
+        <figure><img src="assets/img/05a_telecomando_daikin.jpg" alt="Telecomando Daikin chiuso" loading="lazy" width="800" height="1067"></figure>
+        <figure><img src="assets/img/05b_telecomando_daikin_tasti.jpg" alt="Tasti del telecomando Daikin" loading="lazy" width="800" height="1067"></figure>
+      </div>
+    </div>
+  </details>
+
+  <!-- Acqua calda -->
+  <details class="fold">
+    <summary><svg><use href="assets/icons.svg#i-shower-head"/></svg><span>Acqua calda</span><svg class="chev"><use href="assets/icons.svg#i-chevron-down"/></svg></summary>
+    <div class="fold-body">
+      <p>Per accendere il boiler alza l'interruttore <b>SCALDA ACQUA</b> nel quadro elettrico: è evidenziato in verde nella foto della voce <i>Quadro elettrico</i>, qui sotto.</p>
+    </div>
+  </details>
+
+  <!-- Quadro elettrico -->
+  <details class="fold">
+    <summary><svg><use href="assets/icons.svg#i-zap"/></svg><span>Quadro elettrico</span><svg class="chev"><use href="assets/icons.svg#i-chevron-down"/></svg></summary>
+    <div class="fold-body">
+      <p>Normalmente sono alzati <b>GENERALE</b>, <b>PRESE</b> e <b>LUCE</b>. Per l'acqua calda alza <b>SCALDA ACQUA</b>. Se manca la corrente, controlla che GENERALE, a sinistra, sia alzato.</p>
+      <a class="zoom" href="assets/img/07_quadro_elettrico.jpg" target="_blank" rel="noopener">
+        <img src="assets/img/07_quadro_elettrico.jpg" alt="Quadro elettrico con evidenziati GENERALE e SCALDA ACQUA" loading="lazy" width="1600" height="845">
+        <span>Tocca per ingrandire</span>
+      </a>
+    </div>
+  </details>
+</section>
+
+<!-- ============================================================
+     SEZIONE: Wi-Fi
+     ============================================================ -->
+<section class="wifi" id="wifi" aria-labelledby="h-wifi">
+  <div class="sec-head">
+    <p class="kicker">04</p>
+    <h2 id="h-wifi">Wi-Fi</h2>
+  </div>
+
+  <div class="keycard">
+    <div class="kc-top">
+      <svg><use href="assets/icons.svg#i-wifi"/></svg>
+      <span>Asolo · Via Belvedere</span>
+    </div>
+    <dl>
+      <div><dt>Rete</dt><dd>TP-Link_06D6</dd><button data-copy="TP-Link_06D6" aria-label="Copia il nome della rete"><svg><use href="assets/icons.svg#i-copy"/></svg></button></div>
+      <div><dt>Password</dt><dd class="mono">a4TXq3Ku</dd><button data-copy="a4TXq3Ku" aria-label="Copia la password"><svg><use href="assets/icons.svg#i-copy"/></svg></button></div>
+    </dl>
+    <div class="qr">
+      <img src="assets/img/wifi-qr.svg" alt="Codice QR per connettersi al Wi-Fi" width="150" height="150">
+      <p>Inquadra con la fotocamera per connetterti senza digitare.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SEZIONE: Una giornata ad Asolo
+     ============================================================ -->
+<section class="day" id="asolo" aria-labelledby="h-asolo">
+  <div class="sec-head">
+    <p class="kicker">05</p>
+    <h2 id="h-asolo">Una giornata ad Asolo</h2>
+    <p class="note">Qualche indirizzo che amiamo, per vivere Asolo come chi ci abita.</p>
+  </div>
+
+  <ol class="hours">
+    <li>
+      <p class="when"><svg><use href="assets/icons.svg#i-coffee"/></svg>Colazione</p>
+      <a href="https://maps.app.goo.gl/BAKgYech9v6mXxyCA" target="_blank" rel="noopener">Gilda<svg><use href="assets/icons.svg#i-arrow-up-right"/></svg></a>
+    </li>
+    <li>
+      <p class="when"><svg><use href="assets/icons.svg#i-utensils"/></svg>Pranzo</p>
+      <a href="https://maps.app.goo.gl/BAKgYech9v6mXxyCA" target="_blank" rel="noopener">Gilda<svg><use href="assets/icons.svg#i-arrow-up-right"/></svg></a>
+      <a href="https://maps.app.goo.gl/L4fTdaxb2MebAo688" target="_blank" rel="noopener">In terrazza ai Due Mori<svg><use href="assets/icons.svg#i-arrow-up-right"/></svg></a>
+    </li>
+    <li>
+      <p class="when"><svg><use href="assets/icons.svg#i-wine"/></svg>Aperitivo</p>
+      <a href="https://maps.app.goo.gl/oCF26ebgZ96QUNWd6" target="_blank" rel="noopener">Al Sole<svg><use href="assets/icons.svg#i-arrow-up-right"/></svg></a>
+      <a href="https://maps.app.goo.gl/gidvtmDuMjg8UWNn7" target="_blank" rel="noopener">Cipriani<svg><use href="assets/icons.svg#i-arrow-up-right"/></svg></a>
+    </li>
+    <li>
+      <p class="when"><svg><use href="assets/icons.svg#i-moon"/></svg>Sera</p>
+      <a href="https://maps.app.goo.gl/XQHYVLwNpFj8HqB7A" target="_blank" rel="noopener">Passeggiata al Castello, digestivo al bar<svg><use href="assets/icons.svg#i-arrow-up-right"/></svg></a>
+      <a href="https://maps.app.goo.gl/dGn6oeu7UC1fn5JN7" target="_blank" rel="noopener">Oppure fino alla Rocca<svg><use href="assets/icons.svg#i-arrow-up-right"/></svg></a>
+    </li>
+    <li>
+      <p class="when"><svg><use href="assets/icons.svg#i-mountain"/></svg>Per chi cammina</p>
+      <a href="https://www.goodtrekking.it/percorsi/italia/trekking-veneto/una-vecchia-via-di-collegamento-per-2-rocche-dei-colli-asolani-che-riempiranno-la-tua-giornata-di-trekking/" target="_blank" rel="noopener">Le due rocche: da Asolo a Cornuda<svg><use href="assets/icons.svg#i-arrow-up-right"/></svg></a>
+    </li>
+  </ol>
+</section>
+
+</main>
+
+<footer class="foot">
+  <p>Asolo · Via Belvedere</p>
+  <a href="#top">Torna su</a>
+</footer>
+
+<!-- Barra di navigazione fissa in basso -->
+<nav class="dock" aria-label="Sezioni">
+  <a href="#percorso"><svg><use href="assets/icons.svg#i-footprints"/></svg><span>Percorso</span></a>
+  <a href="#auto"><svg><use href="assets/icons.svg#i-car-front"/></svg><span>Auto</span></a>
+  <a href="#casa"><svg><use href="assets/icons.svg#i-house"/></svg><span>Casa</span></a>
+  <a href="#wifi"><svg><use href="assets/icons.svg#i-wifi"/></svg><span>Wi-Fi</span></a>
+  <a href="#asolo"><svg><use href="assets/icons.svg#i-landmark"/></svg><span>Asolo</span></a>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite">Copiato</div>
+
+<script src="script.js" defer></script>
+</body>
+</html>
